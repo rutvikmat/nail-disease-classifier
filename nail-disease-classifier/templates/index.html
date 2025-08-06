@@ -1,0 +1,28 @@
+{% extends 'base.html' %}
+{% block title %}Dashboard - Nail Disease Classifier{% endblock %}
+
+{% block content %}
+
+<div class="row g-11 mb-5">
+  <div class="col-md-12">
+    <div class="card shadow-sm text-center p-3 bg-primary text-white">
+      <h5 class="card-title">Welcome{% if current_user.is_authenticated %}, {{ current_user.email }}{% endif %}</h5>
+      <p class="card-text">Start a new nail condition analysis by uploading an image.</p>
+    </div>
+  </div>
+</div>
+
+<!-- Upload Section -->
+<div class="card shadow-sm p-4">
+  <h4 class="mb-3">🔬 Upload Nail Image</h4>
+  <form method="POST" enctype="multipart/form-data">
+    <div class="mb-3">
+      <label for="file" class="form-label">Select an image (JPG/PNG)</label>
+      <input type="file" name="file" id="file" accept="image/*" required class="form-control">
+    </div>
+    <div class="d-grid">
+      <button type="submit" class="btn btn-primary btn-lg">🔍 Analyze Image</button>
+    </div>
+  </form>
+</div>
+{% endblock %}

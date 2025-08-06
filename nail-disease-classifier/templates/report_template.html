@@ -1,0 +1,10 @@
+<!DOCTYPE html>
+<html>
+<head><meta charset="UTF-8"><title>Prediction Report</title></head>
+<body>
+<h2>Nail Disease Classifier - Prediction Report</h2>
+<p><strong>Prediction:</strong> {{ prediction }}</p>
+<p><strong>Confidence:</strong> {{ score }}%</p>
+<img src="{{ url_for('uploaded_file', filename=filename, _external=True) }}" width="300">
+</body>
+</html>
